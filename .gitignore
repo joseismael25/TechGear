@@ -1,0 +1,52 @@
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+ENV/
+.python-version.local
+
+# Pruebas, cobertura y herramientas de calidad
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Django y archivos generados
+*.log
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+
+# Empaquetados y temporales
+build/
+dist/
+*.egg-info/
+*.tmp
+*.bak
+*.swp
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Despliegues / dependencias locales
+.vercel/
+node_modules/
