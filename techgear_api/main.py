@@ -18,6 +18,9 @@ from PIL import Image, UnidentifiedImageError
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pymongo.errors import DuplicateKeyError
 
+# En Render se puede montar .env como Secret File en /etc/secrets/.env.
+# En desarrollo local se utiliza el archivo .env de esta carpeta.
+load_dotenv("/etc/secrets/.env")
 load_dotenv(Path(__file__).resolve().parent / ".env")
 logger = logging.getLogger(__name__)
 

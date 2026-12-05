@@ -104,7 +104,6 @@ TechGear/
 │   ├── requirements.txt
 │   └── .env.example
 ├── manage.py
-├── render.yaml
 ├── .gitignore
 └── README.md
 ```
@@ -113,7 +112,7 @@ TechGear/
 
 Antes de ejecutar el proyecto, asegúrate de tener:
 
-- Python 3.13.5.
+- Python 3.13.5 para ejecutar localmente y en el servicio de Render.
 - Git instalado.
 - Una cuenta y un clúster disponible en [MongoDB Atlas](https://www.mongodb.com/atlas).
 - Un editor de código, por ejemplo [Visual Studio Code](https://code.visualstudio.com/).
@@ -259,9 +258,14 @@ La aplicación se despliega en dos servicios: FastAPI en Render y Django en Verc
 | Build Command | `pip install -r requirements.txt` |
 | Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
 | Health Check Path | `/health` |
-| Python | `3.13.5` (fijado en `techgear_api/.python-version`) |
+| Python | `3.13.5` (configúralo en Render con `PYTHON_VERSION=3.13.5`; no se necesita archivo adicional) |
 
-Variables de entorno del servicio:
+Para usar un archivo `.env` en producción, en Render abre **Environment → Secret Files → Add Secret File**.
+Pon como nombre `.env` y pega el contenido de `techgear_api/.env` (basado en `.env.example`). Render lo montará como `/etc/secrets/.env`, ruta que ya lee el código. No subas ese archivo a GitHub.
+
+Como alternativa, puedes introducir las mismas claves desde **Environment Variables** de Render. No uses ambos métodos con valores distintos.
+
+Variables necesarias dentro de ese `.env`:
 
 | Variable | Valor |
 |:--|:--|
@@ -271,7 +275,7 @@ Variables de entorno del servicio:
 | `PUBLIC_API_URL` | `https://techgear-yxm3.onrender.com` |
 | `CORS_ORIGINS` | `https://tech-gear-kappa.vercel.app` |
 
-La API usa PyMongo Async para comunicarse con Atlas. No desactives TLS ni agregues opciones `tlsInsecure` o `tlsAllowInvalidCertificates`.
+La API usa PyMongo Async para comunicarse con Atlas. No desactives TLS ni agregues opciones `tlsInsecure` o `tlsAllowInvalidCertificates`. En Vercel, configura las variables de Django desde **Settings → Environment Variables**; no subas el `.env` de la API ni `MONGO_URI` a Vercel.
 
 ### 3. Aplicación web · Django en Vercel
 

@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 from django.contrib.messages import constants as message_constants
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# En local lee techgear_web/.env. En Vercel se usan Environment Variables.
+load_dotenv("/etc/secrets/.env")
 load_dotenv(BASE_DIR / ".env")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() in {"true", "1", "yes"}
