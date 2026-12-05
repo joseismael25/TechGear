@@ -1,152 +1,124 @@
- <div align="center">
+<div align="center">
 
-# TECHGEAR
+# TechGear
 
 ### Tecnología, catálogo y gestión en un solo lugar.
 
-Plataforma web para consultar productos tecnológicos y gestionar usuarios, inventario e información de pedidos.
+Aplicación web para consultar productos tecnológicos y gestionar usuarios, inventario e información de pedidos.
 
-[**VER APLICACIÓN WEB**](https://tech-gear-kappa.vercel.app/) · [**DOCUMENTACIÓN API**](https://techgear-yxm3.onrender.com/docs)
+<p>
+  <a href="https://tech-gear-kappa.vercel.app/"><strong>Ver sitio web</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://techgear-yxm3.onrender.com/docs"><strong>Documentación de la API</strong></a>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+  <img src="https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white" alt="Render" />
+</p>
 
 </div>
 
 ---
 
-## 01. Sobre el proyecto
+## Sobre el proyecto
 
-**TechGear** es una plataforma web orientada a la gestión de una tienda de productos tecnológicos. Su arquitectura separa la interfaz web de la lógica del backend para facilitar el mantenimiento, la organización y la evolución del sistema.
+**TechGear** es una plataforma web orientada a la gestión de una tienda de productos tecnológicos. El proyecto separa la interfaz y la lógica de negocio para mantener una estructura organizada y facilitar su mantenimiento.
 
-El proyecto integra tres componentes principales:
+- **Django** presenta las páginas y gestiona la experiencia de navegación.
+- **FastAPI** expone los servicios REST, valida las solicitudes y administra las operaciones de la aplicación.
+- **MongoDB Atlas** almacena la información persistente del sistema.
 
-- **Django:** administra la interfaz web, las vistas y la navegación.
-- **FastAPI:** proporciona los servicios REST, procesa solicitudes y gestiona las operaciones del sistema.
-- **MongoDB Atlas:** almacena la información de usuarios, productos, imágenes y pedidos.
+## Funcionalidades principales
 
-## 02. Funcionalidades principales
-
-| Módulo | Descripción |
+| Módulo | Funcionalidades |
 |:--|:--|
-| 👤 Usuarios | Registro, inicio de sesión y consulta de información del usuario. |
-| 🛍️ Productos | Consulta del catálogo y administración de productos. |
-| 🖼️ Imágenes | Carga y consulta de imágenes de productos. |
-| 📦 Pedidos | Registro y consulta de pedidos. |
-| 🔐 Seguridad | Autenticación mediante JWT y control de permisos. |
-| ⚙️ Administración | Gestión de operaciones restringidas a administradores. |
+| **Usuarios** | Registro, inicio y cierre de sesión, consulta del perfil y roles de acceso. |
+| **Productos** | Consulta del catálogo y operaciones de creación, edición y eliminación para administradores. |
+| **Imágenes** | Carga y consulta de imágenes asociadas a productos. |
+| **Pedidos** | Creación y consulta de pedidos asociados al usuario autenticado. |
+| **Administración** | Acceso a funciones de gestión según el rol del usuario. |
 
-## 03. Arquitectura del sistema
+## Arquitectura
 
-TechGear utiliza una arquitectura dividida en dos aplicaciones que trabajan conjuntamente.
+La aplicación utiliza una arquitectura dividida en dos servicios: la web y la API. La API es la encargada de comunicarse con MongoDB Atlas.
 
 ```mermaid
 flowchart TD
-    A["USUARIO"] --> B["APLICACIÓN WEB<br/>DJANGO"]
-    B --> C["API REST<br/>FASTAPI"]
-    C --> D[("MONGODB ATLAS")]
-    
-    style A fill:#172554,color:#fff
-    style B fill:#1e40af,color:#fff
-    style C fill:#0f766e,color:#fff
-    style D fill:#166534,color:#fff
+    A[Usuario / Navegador] --> B[Aplicación web · Django]
+    B -->|Solicitudes HTTP y JWT| C[API REST · FastAPI]
+    C --> D[(MongoDB Atlas)]
 ```
 
 ### Base de datos
 
-El almacenamiento principal de TechGear se realiza mediante **MongoDB Atlas**, utilizando una base de datos independiente llamada `techgear_db`.
+TechGear utiliza **MongoDB Atlas como única base de datos persistente**. La base de datos de la aplicación se llama `techgear_db` y se conecta mediante la variable de entorno `MONGO_URI`.
 
-| Colección | Información almacenada |
+| Colección | Contenido |
 |:--|:--|
-| `users` | Usuarios, correos, contraseñas protegidas y roles. |
-| `products` | Información de los productos. |
-| `product_images` | Imágenes asociadas a los productos. |
-| `orders` | Información de los pedidos. |
+| `users` | Datos de usuarios, correo, contraseña protegida mediante hash y rol. |
+| `products` | Información de los productos del catálogo. |
+| `product_images` | Imágenes gestionadas por la API. |
+| `orders` | Pedidos y sus productos asociados. |
 
-La API FastAPI es responsable de las operaciones sobre MongoDB. Django consume los servicios de la API y mantiene la sesión web mediante cookies firmadas.
+Django no utiliza SQLite para almacenar los datos de negocio. La autenticación de usuarios se gestiona desde FastAPI con JWT; Django mantiene la sesión web mediante cookies firmadas.
 
-## 04. Tecnologías utilizadas
+## Tecnologías
 
-| Tecnología | Implementación |
+| Tecnología | Responsabilidad |
 |:--|:--|
-| Python | Lenguaje principal del proyecto. |
-| Django | Desarrollo de la aplicación web. |
-| FastAPI | Desarrollo de la API REST. |
-| MongoDB Atlas | Base de datos NoSQL en la nube. |
-| Motor / PyMongo | Conexión y operaciones con MongoDB. |
-| Pydantic | Validación de información. |
-| JWT | Autenticación y autorización. |
-| HTML5 | Estructura de las páginas. |
-| CSS3 | Diseño y presentación visual. |
-| JavaScript | Interactividad del sitio. |
+| Python | Lenguaje principal. |
+| Django | Aplicación web, vistas y plantillas. |
+| FastAPI | API REST y lógica de negocio. |
+| MongoDB Atlas | Almacenamiento de datos. |
+| PyMongo Async | Conexión asíncrona y operaciones con MongoDB. |
+| Pydantic | Validación de datos. |
+| JWT | Autenticación mediante tokens. |
+| HTML, CSS y JavaScript | Interfaz y comportamiento del sitio. |
 | Pillow | Procesamiento de imágenes. |
-| Git | Control de versiones. |
-| GitHub | Administración del repositorio. |
-| Render | Despliegue del backend. |
-| Vercel | Despliegue web publicado. |
+| Render / Vercel | Servicios de despliegue utilizados en el proyecto. |
+| Git y GitHub | Control de versiones y colaboración. |
 
-## 05. Estructura del proyecto
+## Estructura del repositorio
 
 ```text
 TechGear/
-│
 ├── techgear_api/
 │   ├── db/
-│   │   └── database.py
-│   │
+│   │   └── database.py          # Conexión con MongoDB Atlas
 │   ├── models/
-│   │   └── schemas.py
-│   │
-│   ├── main.py
+│   │   └── schemas.py           # Esquemas y validaciones
+│   ├── main.py                  # Endpoints y lógica de la API
 │   ├── requirements.txt
 │   └── .env.example
-│
 ├── techgear_web/
 │   ├── store/
-│   │   ├── templates/
-│   │   ├── static/
-│   │   ├── views.py
-│   │   ├── urls.py
-│   │   └── models.py
-│   │
+│   │   ├── templates/           # Plantillas HTML
+│   │   ├── static/              # Archivos estáticos
+│   │   └── views.py             # Vistas de la aplicación
 │   ├── techgear_web/
-│   │   ├── settings.py
-│   │   ├── urls.py
-│   │   ├── asgi.py
-│   │   └── wsgi.py
-│   │
-│   ├── manage.py
+│   │   └── settings.py          # Configuración de Django
 │   ├── requirements.txt
 │   └── .env.example
-│
 ├── manage.py
+├── render.yaml
 ├── .gitignore
 └── README.md
 ```
 
-### Descripción de los directorios
+## Requisitos
 
-- `techgear_api/`: contiene el backend y los servicios REST.
-- `db/`: administra la conexión con MongoDB Atlas.
-- `models/`: contiene los esquemas de validación.
-- `techgear_web/`: contiene la aplicación desarrollada con Django.
-- `store/`: administra las funcionalidades de la tienda.
-- `templates/`: almacena las plantillas HTML.
-- `static/`: contiene archivos CSS, JavaScript e imágenes.
+Antes de ejecutar el proyecto, asegúrate de tener:
 
-## 06. Instalación y configuración
+- Python 3.13.5.
+- Git instalado.
+- Una cuenta y un clúster disponible en [MongoDB Atlas](https://www.mongodb.com/atlas).
+- Un editor de código, por ejemplo [Visual Studio Code](https://code.visualstudio.com/).
 
-### Requisitos previos
-
-Antes de ejecutar el proyecto necesitas:
-
-- Python.
-- Git.
-- Visual Studio Code (recomendado).
-- Una cuenta de MongoDB Atlas.
+## Instalación y configuración local
 
 ### 1. Clonar el repositorio
 
@@ -155,9 +127,9 @@ git clone https://github.com/joseismael25/TechGear.git
 cd TechGear
 ```
 
-### 2. Configurar FastAPI
+### 2. Configurar la API
 
-Desde la carpeta raíz:
+Desde la carpeta raíz, abre una terminal y ejecuta:
 
 ```powershell
 cd techgear_api
@@ -167,19 +139,25 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Configura el archivo `.env`:
+Abre `techgear_api/.env` y configura las variables:
+
+| Variable | Descripción |
+|:--|:--|
+| `MONGO_URI` | URI de conexión a MongoDB Atlas, utilizando la base `techgear_db`. |
+| `SECRET_KEY` | Clave privada utilizada para firmar los tokens JWT. |
+| `ADMIN_EMAILS` | Correos que deben tener rol administrador, separados por coma. |
+| `PUBLIC_API_URL` | URL pública de la API; en local utiliza `http://127.0.0.1:8000`. |
+| `CORS_ORIGINS` | Orígenes permitidos cuando el navegador consume la API directamente. |
+
+Ejemplo de formato para `MONGO_URI` (reemplaza los valores; no copies credenciales reales en el repositorio):
 
 ```env
-MONGO_URI=tu_uri_de_mongodb_atlas
-SECRET_KEY=tu_clave_secreta
-ADMIN_EMAILS=correo_administrador
-PUBLIC_API_URL=http://127.0.0.1:8000
-CORS_ORIGINS=http://127.0.0.1:8001
+MONGO_URI=mongodb+srv://USUARIO:CONTRASENA@CLUSTER.mongodb.net/techgear_db?retryWrites=true&w=majority
 ```
 
-### 3. Configurar Django
+### 3. Configurar la aplicación web
 
-Abre una segunda terminal desde la carpeta raíz:
+Abre una **segunda terminal** desde la carpeta raíz del proyecto:
 
 ```powershell
 cd techgear_web
@@ -189,165 +167,185 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Configura las variables:
+Edita `techgear_web/.env`:
 
-```env
-API_URL=http://127.0.0.1:8000
-DJANGO_SECRET_KEY=tu_clave_secreta
-DJANGO_DEBUG=True
-DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
-DJANGO_SECURE_COOKIES=False
-```
+| Variable | Descripción |
+|:--|:--|
+| `API_URL` | URL donde se está ejecutando FastAPI. En local: `http://127.0.0.1:8000`. |
+| `DJANGO_SECRET_KEY` | Clave privada de Django; debe ser diferente de la clave JWT. |
+| `DJANGO_DEBUG` | `True` para desarrollo local. |
+| `DJANGO_ALLOWED_HOSTS` | Hosts permitidos, por ejemplo `127.0.0.1,localhost`. |
+| `DJANGO_SECURE_COOKIES` | `False` en local HTTP; `True` cuando se utiliza HTTPS en producción. |
 
-> **Importante:** reemplaza los valores de ejemplo por tus propias configuraciones. Nunca publiques contraseñas, URI de MongoDB ni claves secretas en GitHub.
+> **Importante:** los archivos `.env` contienen configuración privada. No los subas a GitHub. Los archivos `.env.example` sirven como plantilla y no deben contener contraseñas ni claves reales.
 
-## 07. Ejecución del proyecto
+## Ejecutar el proyecto
 
-Para ejecutar TechGear localmente necesitas dos terminales.
+Se necesitan **dos terminales**, una para la API y otra para la aplicación web.
 
-### Terminal 1 — API FastAPI
+<details>
+<summary><strong>Terminal 1 · Iniciar FastAPI</strong></summary>
 
-Desde `techgear_api`:
+Desde la carpeta `techgear_api`:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-uvicorn main:app --reload
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-La API estará disponible en:
+Direcciones locales:
 
 - API: http://127.0.0.1:8000/
-- Documentación: http://127.0.0.1:8000/docs
+- Estado de conexión: http://127.0.0.1:8000/health
+- Swagger: http://127.0.0.1:8000/docs
 
-### Terminal 2 — Aplicación Django
+</details>
 
-Desde `techgear_web`:
+<details>
+<summary><strong>Terminal 2 · Iniciar Django</strong></summary>
+
+Desde la carpeta `techgear_web`:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 python manage.py runserver 8001
 ```
 
-La aplicación web estará disponible en:
+Aplicación web: http://127.0.0.1:8001/
 
-http://127.0.0.1:8001/
+</details>
 
-## 08. Endpoints de la API
+> Django está configurado sin una base de datos persistente propia. Los datos de usuarios, productos, imágenes y pedidos se gestionan en MongoDB Atlas a través de FastAPI. No ejecutes migraciones para crear una base SQLite.
 
-La API REST permite administrar las diferentes operaciones de TechGear.
+## API REST
 
-| Método | Endpoint | Funcionalidad |
-|:--:|:--|:--|
-| GET | `/` | Información general de la API. |
-| GET | `/health` | Comprobación del servicio y la base de datos. |
-| POST | `/users` | Registro de usuarios. |
-| POST | `/auth/login` | Inicio de sesión. |
-| GET | `/users/me` | Consultar usuario autenticado. |
-| GET | `/users` | Consultar usuarios. |
-| POST | `/products` | Registrar productos. |
-| GET | `/products` | Consultar productos. |
-| GET | `/products/{id}` | Consultar un producto. |
-| PUT | `/products/{id}` | Actualizar productos. |
-| DELETE | `/products/{id}` | Eliminar productos. |
-| POST | `/images` | Cargar imágenes. |
-| GET | `/images/{image_id}` | Consultar imágenes. |
-| POST | `/orders` | Registrar pedidos. |
-| GET | `/orders` | Consultar pedidos. |
+La documentación interactiva de FastAPI permite consultar los parámetros, respuestas y esquemas de cada endpoint desde `/docs`.
 
-Para conocer los parámetros, esquemas y respuestas de cada endpoint, consulta Swagger:
+| Método | Ruta | Descripción | Acceso |
+|:--:|:--|:--|:--|
+| `GET` | `/` | Información básica de la API. | Público |
+| `GET` | `/health` | Verifica la disponibilidad de la API y MongoDB. | Público |
+| `POST` | `/users` | Registra un usuario. | Público |
+| `POST` | `/auth/login` | Inicia sesión y devuelve un JWT. | Público |
+| `GET` | `/users/me` | Consulta el perfil autenticado. | JWT |
+| `GET` | `/users` | Lista los usuarios. | Administrador |
+| `GET` | `/products` | Consulta los productos. | Público |
+| `GET` | `/products/{id}` | Consulta un producto. | Público |
+| `POST` | `/products` | Crea un producto. | Administrador |
+| `PUT` | `/products/{id}` | Actualiza un producto. | Administrador |
+| `DELETE` | `/products/{id}` | Elimina un producto. | Administrador |
+| `POST` | `/images` | Carga una imagen. | Administrador |
+| `GET` | `/images/{image_id}` | Consulta una imagen. | Público |
+| `POST` | `/orders` | Crea un pedido. | JWT |
+| `GET` | `/orders` | Consulta los pedidos del usuario autenticado. | JWT |
 
-[**Abrir documentación interactiva de la API**](https://techgear-yxm3.onrender.com/docs)
+## Despliegue
 
-## 09. Despliegue
+La aplicación se despliega en dos servicios: FastAPI en Render y Django en Vercel. MongoDB Atlas solo recibe conexiones desde FastAPI; Django consulta la API mediante `API_URL`.
 
-El proyecto utiliza servicios de alojamiento independientes para publicar sus componentes.
+### 1. MongoDB Atlas
 
-| Servicio | Plataforma | Dirección |
-|:--|:--|:--|
-| Aplicación web | Vercel | [TechGear](https://tech-gear-kappa.vercel.app/) |
-| Backend API | Render | [API TechGear](https://techgear-yxm3.onrender.com/) |
-| Documentación | FastAPI | [Swagger](https://techgear-yxm3.onrender.com/docs) |
+- Mantén la base de datos `techgear_db` dentro del clúster existente.
+- Crea o utiliza un usuario de base de datos con permisos sobre `techgear_db`.
+- En **Security → Network Access**, autoriza los rangos de salida del servicio de Render.
+- Copia la URI desde **Connect → Drivers** y asegúrate de que incluya `/techgear_db`.
+- Si la contraseña contiene caracteres especiales, codifícalos para URL antes de usar la URI.
 
-### Variables de entorno en producción
+### 2. API · FastAPI en Render
 
-**FastAPI — Render**
-
-| Variable | Función |
+| Configuración | Valor |
 |:--|:--|
-| `MONGO_URI` | Conexión con MongoDB Atlas. |
-| `SECRET_KEY` | Firma de tokens JWT. |
-| `ADMIN_EMAILS` | Correos con permisos administrativos. |
-| `PUBLIC_API_URL` | Dirección pública de la API. |
-| `CORS_ORIGINS` | Orígenes autorizados. |
+| Root Directory | `techgear_api` |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
+| Health Check Path | `/health` |
+| Python | `3.13.5` (fijado en `techgear_api/.python-version`) |
 
-**Django — servicio web**
+Variables de entorno del servicio:
 
-| Variable | Función |
+| Variable | Valor |
 |:--|:--|
-| `API_URL` | Dirección pública de FastAPI. |
-| `DJANGO_SECRET_KEY` | Clave de seguridad de Django. |
-| `DJANGO_DEBUG` | Activación o desactivación del modo depuración. |
-| `DJANGO_ALLOWED_HOSTS` | Dominios autorizados. |
-| `DJANGO_SECURE_COOKIES` | Protección de cookies mediante HTTPS. |
+| `MONGO_URI` | URI privada de Atlas para `techgear_db` |
+| `SECRET_KEY` | Clave aleatoria larga para JWT |
+| `ADMIN_EMAILS` | Correo del administrador; varios separados por coma |
+| `PUBLIC_API_URL` | `https://techgear-yxm3.onrender.com` |
+| `CORS_ORIGINS` | `https://tech-gear-kappa.vercel.app` |
 
-Las variables deben configurarse desde el panel del servicio correspondiente y no directamente en el repositorio.
+La API usa PyMongo Async para comunicarse con Atlas. No desactives TLS ni agregues opciones `tlsInsecure` o `tlsAllowInvalidCertificates`.
 
-## 10. Seguridad
+### 3. Aplicación web · Django en Vercel
 
-TechGear incorpora prácticas para proteger la información y controlar el acceso al sistema:
+En la configuración del proyecto Vercel:
 
-- Autenticación mediante tokens JWT.
-- Contraseñas almacenadas mediante hash.
-- Validación de información recibida.
-- Control de permisos para operaciones administrativas.
-- Variables sensibles fuera del código fuente.
-- Protección de archivos privados mediante `.gitignore`.
+- **Root Directory:** `techgear_web`.
+- **Framework Preset:** Django (detección automática si aparece).
+- Mantén el `requirements.txt` de esa carpeta y el `manage.py` que están dentro de `techgear_web`.
+- No configures `MONGO_URI` en Vercel: solo la API de Render debe conectarse a Atlas.
 
-### Buenas prácticas
+Variables de entorno en Vercel (Production):
 
-- No compartir credenciales de MongoDB Atlas.
-- No publicar archivos `.env`.
-- Mantener las claves secretas fuera de GitHub.
-- Utilizar contraseñas seguras.
-- Actualizar las credenciales si llegan a exponerse.
+| Variable | Valor |
+|:--|:--|
+| `API_URL` | `https://techgear-yxm3.onrender.com` |
+| `DJANGO_SECRET_KEY` | Otra clave aleatoria larga, distinta de `SECRET_KEY` |
+| `DJANGO_DEBUG` | `False` |
+| `DJANGO_ALLOWED_HOSTS` | `tech-gear-kappa.vercel.app,.vercel.app` |
+| `CSRF_TRUSTED_ORIGINS` | `https://tech-gear-kappa.vercel.app,https://*.vercel.app` |
+| `DJANGO_SECURE_COOKIES` | `True` |
 
-## 11. Control de versiones
+Después de guardar las variables, despliega primero la API de Render y confirma que `/health` devuelva `{"status":"ok","database":"connected"}`. Luego haz un Redeploy de Vercel.
 
-El proyecto utiliza Git y GitHub para administrar los cambios del código.
+### 4. Comprobación final
 
-Comandos principales:
+1. Abre `https://techgear-yxm3.onrender.com/health` y confirma la conexión con Atlas.
+2. Abre `https://tech-gear-kappa.vercel.app/` y comprueba que el catálogo cargue.
+3. Prueba el registro y el inicio de sesión.
+4. Comprueba que el correo indicado en `ADMIN_EMAILS` tenga rol administrador.
+
+No publiques los valores reales de `MONGO_URI`, `SECRET_KEY` ni `DJANGO_SECRET_KEY` en GitHub o en capturas.
+
+## Solución de problemas
+
+| Problema | Qué revisar |
+|:--|:--|
+| La API no inicia | Logs del servicio, dependencias y comando de inicio. |
+| `/health` indica que no hay conexión | `MONGO_URI`, usuario, contraseña, nombre de base de datos y reglas de Network Access en Atlas. |
+| No funciona el registro | Disponibilidad de MongoDB, logs de FastAPI y respuesta del endpoint `POST /users`. |
+| El inicio de sesión falla | Que el usuario exista en `techgear_db`, las credenciales y la respuesta de `POST /auth/login`. |
+| La web no obtiene productos | Que `API_URL` apunte a la URL correcta de FastAPI y que la API esté disponible. |
+| Error de host en Django | Revisa `DJANGO_ALLOWED_HOSTS` y agrega el dominio real de la aplicación web. |
+| No aparecen los estilos | Revisa la ejecución de `collectstatic` y la configuración de archivos estáticos. |
+
+## Control de versiones y seguridad
+
+El archivo `.gitignore` excluye archivos que no deben formar parte del repositorio, como:
+
+- Variables de entorno y archivos `.env` reales.
+- Entornos virtuales y caché de Python.
+- Bases de datos SQLite locales y archivos generados.
+- Archivos temporales, reportes de cobertura y configuraciones locales del editor.
+
+Si un archivo `.env` ya fue agregado al seguimiento de Git, agregarlo a `.gitignore` no lo quita automáticamente. Para dejar de rastrearlo (sin borrar el archivo local), ejecuta:
 
 ```bash
-# Consultar cambios
-git status
-
-# Agregar archivos
-git add .
-
-# Crear un commit
-git commit -m "Descripción de los cambios"
-
-# Subir cambios
-git push origin main
-
-# Actualizar el repositorio local
-git pull origin main
+git rm --cached techgear_api/.env techgear_web/.env
+git add .gitignore techgear_api/.env.example techgear_web/.env.example
+git commit -m "chore: proteger variables de entorno"
 ```
 
-## 12. Autoría
+**Buenas prácticas:**
 
-<div align="center">
-
-### TECHGEAR
-
-**Proyecto de desarrollo de software**
-
-Desarrollado como proyecto de aplicación de tecnologías web, integración de servicios y gestión de información.
+- Nunca publiques `MONGO_URI`, contraseñas, `SECRET_KEY` ni `DJANGO_SECRET_KEY`.
+- Mantén los archivos `.env.example` sin credenciales reales.
+- Si una credencial se expone, cámbiala desde el proveedor correspondiente y actualiza la variable del servicio desplegado.
+- No subas carpetas `.venv`, `__pycache__` ni archivos generados.
 
 ---
 
-<sub>Construido con Python, Django, FastAPI y MongoDB Atlas.</sub>
+<div align="center">
 
-[Aplicación web](https://tech-gear-kappa.vercel.app/) · [Repositorio GitHub](https://github.com/joseismael25/TechGear)
+**TechGear** · Proyecto de desarrollo de software
+
+<sub>Documentación del proyecto · Mantén esta guía actualizada cuando cambien las rutas, variables o servicios desplegados.</sub>
 
 </div>

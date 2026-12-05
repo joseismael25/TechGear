@@ -22,14 +22,14 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 logger = logging.getLogger(__name__)
 
 if __package__:
-    from .db.database import get_database
+    from .db.database import close_database_connection, get_database
     from .models.schemas import (
         UserCreate, UserLogin, TokenResponse, UserResponse,
         ProductCreate, ProductUpdate, ProductResponse, OrderCreate, OrderResponse,
     )
 else:
     # Permite ejecutar desde techgear_api con: uvicorn main:app --reload
-    from db.database import get_database
+    from db.database import close_database_connection, get_database
     from models.schemas import (
         UserCreate, UserLogin, TokenResponse, UserResponse,
         ProductCreate, ProductUpdate, ProductResponse, OrderCreate, OrderResponse,
@@ -38,15 +38,21 @@ else:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Comprueba la conexión al iniciar sin impedir que la API arranque."""
+    """Verifica MongoDB al iniciar y cierra el cliente al apagar la API."""
     try:
         db = get_database()
         await db.command("ping")
         await db["users"].create_index("email", unique=True)
         logger.info("Conexión exitosa a MongoDB Atlas.")
-    except Exception:
+    except Exception as exc:
         logger.exception("No fue posible conectar con MongoDB Atlas.")
-    yield
+        await close_database_connection()
+        raise RuntimeError("No se pudo establecer conexión con MongoDB Atlas. Revisa MONGO_URI y Network Access.") from exc
+
+    try:
+        yield
+    finally:
+        await close_database_connection()
 
 
 app = FastAPI(

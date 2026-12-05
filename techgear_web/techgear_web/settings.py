@@ -28,6 +28,16 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
+# Vercel termina HTTPS y reenvía la solicitud a la función Python.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
+
 INSTALLED_APPS = [
     # La autenticación de negocio se gestiona en FastAPI con JWT y MongoDB Atlas.
     # Django solo mantiene sesiones firmadas en cookies; no persiste usuarios.
