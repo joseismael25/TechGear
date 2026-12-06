@@ -257,7 +257,7 @@ La aplicación se despliega en dos servicios: FastAPI en Render y Django en Verc
 | Root Directory | `techgear_api` |
 | Build Command | `pip install -r requirements.txt` |
 | Start Command | `uvicorn main:app --host 0.0.0.0 --port $PORT` |
-| Health Check Path | `/health` |
+| Health Check Path | `/health/ready` (también funciona `/health`) |
 | Python | `3.13.5` (configúralo en Render con `PYTHON_VERSION=3.13.5`; no se necesita archivo adicional) |
 
 Para usar un archivo `.env` en producción, en Render abre **Environment → Secret Files → Add Secret File**.
@@ -297,7 +297,7 @@ Variables de entorno en Vercel (Production):
 | `CSRF_TRUSTED_ORIGINS` | `https://tech-gear-kappa.vercel.app,https://*.vercel.app` |
 | `DJANGO_SECURE_COOKIES` | `True` |
 
-Después de guardar las variables, despliega primero la API de Render y confirma que `/health` devuelva `{"status":"ok","database":"connected"}`. Luego haz un Redeploy de Vercel.
+Después de guardar las variables, despliega primero la API de Render y confirma que `/health/ready` (o `/health`) devuelva `{"status":"ok","database":"connected"}`. Luego haz un Redeploy de Vercel.
 
 ### 4. Comprobación final
 

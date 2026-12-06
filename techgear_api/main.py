@@ -80,6 +80,7 @@ def root():
 
 
 @app.get("/health", tags=["Sistema"])
+@app.get("/health/ready", tags=["Sistema"], include_in_schema=False)
 async def health_check():
     """Comprueba que la API puede comunicarse con MongoDB Atlas."""
     try:
